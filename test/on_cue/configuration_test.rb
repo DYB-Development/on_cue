@@ -18,4 +18,10 @@ class OnCue::ConfigurationTest < ActiveSupport::TestCase
 
     assert_equal "America/Chicago", OnCue.configuration.time_zone
   end
+
+  test "keeps the name of the method that gives the current account" do
+    OnCue.configure { |config| config.current_account_method = :current_account }
+
+    assert_equal :current_account, OnCue.configuration.current_account_method
+  end
 end

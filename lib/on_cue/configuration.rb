@@ -1,6 +1,6 @@
 module OnCue
   class Configuration
-    attr_accessor :time_zone
+    attr_accessor :time_zone, :current_account_method
 
     def initialize
       @handlers = {}
