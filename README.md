@@ -19,13 +19,13 @@ Set up on_cue in an initializer:
 
 ```ruby
 OnCue.configure do |config|
-  config.register_handler(:renewal_reminder, RenewalReminder)
+  config.register_handler(:renewal_reminder, "RenewalReminder")
   config.time_zone = "America/Chicago"
   config.current_account_method = :current_account
 end
 ```
 
-A handler is anything that answers `call` with the item. What it returns is stored on the item as its result.
+A handler is a class named by a string. Each due item gets a new instance of it, and its `call` method is given the item. What it returns is stored on the item as its result.
 
 Run `OnCue::DueJob` on a recurring schedule in the host app, such as every minute in `config/recurring.yml` with Solid Queue:
 
