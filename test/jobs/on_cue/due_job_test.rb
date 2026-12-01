@@ -23,4 +23,12 @@ class OnCue::DueJobTest < ActiveSupport::TestCase
 
     assert_equal [ @account ], @given.map(&:account)
   end
+
+  test "leaves an item whose time has not come" do
+    schedule(1.hour.from_now)
+
+    OnCue::DueJob.perform_now
+
+    assert_empty @given
+  end
 end

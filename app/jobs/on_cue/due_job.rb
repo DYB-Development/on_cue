@@ -1,7 +1,7 @@
 module OnCue
   class DueJob < ApplicationJob
     def perform
-      Item.find_each do |item|
+      Item.where(due_at: ..Time.current).find_each do |item|
         OnCue.configuration.handler(item.handler).call(item)
       end
     end
