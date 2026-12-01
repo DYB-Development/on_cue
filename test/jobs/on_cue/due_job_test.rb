@@ -31,4 +31,14 @@ class OnCue::DueJobTest < ActiveSupport::TestCase
 
     assert_empty @given
   end
+
+  test "records when a fired item fired" do
+    item = schedule(1.hour.ago)
+
+    freeze_time do
+      OnCue::DueJob.perform_now
+
+      assert_equal Time.current, item.reload.fired_at
+    end
+  end
 end
