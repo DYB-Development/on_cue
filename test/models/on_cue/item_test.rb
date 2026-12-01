@@ -7,13 +7,13 @@ class OnCue::ItemTest < ActiveSupport::TestCase
   end
 
   test "an item links to its record" do
-    item = OnCue::Item.create!(record: @widget, account: @account)
+    item = OnCue::Item.create!(record: @widget, account: @account, handler: "reminder", due_at: Time.current)
 
     assert_equal @widget, item.reload.record
   end
 
   test "an item belongs to its account" do
-    item = OnCue::Item.create!(record: @widget, account: @account)
+    item = OnCue::Item.create!(record: @widget, account: @account, handler: "reminder", due_at: Time.current)
 
     assert_equal @account, item.reload.account
   end
