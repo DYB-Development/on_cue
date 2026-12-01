@@ -1,5 +1,7 @@
 module OnCue
   class Configuration
+    attr_accessor :time_zone
+
     def initialize
       @handlers = {}
     end

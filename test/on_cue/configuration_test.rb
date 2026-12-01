@@ -12,4 +12,10 @@ class OnCue::ConfigurationTest < ActiveSupport::TestCase
 
     assert_equal handler, OnCue.configuration.handler("reminder")
   end
+
+  test "keeps the business time zone set in the setup block" do
+    OnCue.configure { |config| config.time_zone = "America/Chicago" }
+
+    assert_equal "America/Chicago", OnCue.configuration.time_zone
+  end
 end
