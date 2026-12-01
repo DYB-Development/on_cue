@@ -5,12 +5,10 @@ class OnCue::ConfigurationTest < ActiveSupport::TestCase
     OnCue.reset_configuration!
   end
 
-  test "finds a handler registered by name in the setup block" do
-    handler = ->(item) { item }
+  test "finds the class of a handler registered by class name in the setup block" do
+    OnCue.configure { |config| config.register_handler(:reminder, "ReminderHandler") }
 
-    OnCue.configure { |config| config.register_handler(:reminder, handler) }
-
-    assert_equal handler, OnCue.configuration.handler("reminder")
+    assert_equal ReminderHandler, OnCue.configuration.handler("reminder")
   end
 
   test "keeps the business time zone set in the setup block" do
