@@ -5,7 +5,7 @@ class OnCue::DueJobTest < ActiveSupport::TestCase
     @widget = Widget.create!(name: "Boiler")
     @account = Account.create!(name: "Acme")
     @given = []
-    OnCue.configure { |config| config.register_handler(:reminder, ->(item) { @given << item }) }
+    OnCue.configure { |config| config.register_handler(:reminder, ->(item) { @given << item.account }) }
   end
 
   teardown do
@@ -21,7 +21,7 @@ class OnCue::DueJobTest < ActiveSupport::TestCase
 
     OnCue::DueJob.perform_now
 
-    assert_equal [ @account ], @given.map(&:account)
+    assert_equal [ @account ], @given
   end
 
   test "leaves an item whose time has not come" do
@@ -40,5 +40,14 @@ class OnCue::DueJobTest < ActiveSupport::TestCase
 
       assert_equal Time.current, item.reload.fired_at
     end
+  end
+
+  test "records what the handler returned" do
+    OnCue.configure { |config| config.register_handler(:greeting, ->(item) { { "sent_to" => item.record.name } }) }
+    item = OnCue.schedule(@widget, at: 1.hour.ago, handler: :greeting, account: @account)
+
+    OnCue::DueJob.perform_now
+
+    assert_equal({ "sent_to" => "Boiler" }, item.reload.result)
   end
 end

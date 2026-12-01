@@ -6,6 +6,7 @@ class CreateOnCueItems < ActiveRecord::Migration[<%= ActiveRecord::Migration.cur
       t.string :handler, null: false
       t.datetime :due_at, null: false
       t.datetime :fired_at
+      t.json :result
       t.timestamps
     end
   end
