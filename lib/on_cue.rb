@@ -1,6 +1,14 @@
 require "on_cue/version"
+require "on_cue/configuration"
 require "on_cue/engine"
 
 module OnCue
-  # Your code goes here...
+  def self.schedule(record, at:, handler:, account:)
+    Item.create!(record: record, account: account, handler: handler.to_s, due_at: due_at(at))
+  end
+
+  def self.due_at(at)
+    at.is_a?(Date) ? at.in_time_zone(configuration.time_zone) : at
+  end
+  private_class_method :due_at
 end

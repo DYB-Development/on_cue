@@ -1,0 +1,13 @@
+class CreateOnCueItems < ActiveRecord::Migration[<%= ActiveRecord::Migration.current_version %>]
+  def change
+    create_table :on_cue_items do |t|
+      t.references :account, polymorphic: true, null: false
+      t.references :record, polymorphic: true, null: false
+      t.string :handler, null: false
+      t.datetime :due_at, null: false
+      t.datetime :fired_at
+      t.json :result
+      t.timestamps
+    end
+  end
+end
