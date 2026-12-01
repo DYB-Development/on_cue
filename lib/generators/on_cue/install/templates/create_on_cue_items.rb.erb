@@ -1,6 +1,7 @@
 class CreateOnCueItems < ActiveRecord::Migration[<%= ActiveRecord::Migration.current_version %>]
   def change
     create_table :on_cue_items do |t|
+      t.references :record, polymorphic: true, null: false
       t.timestamps
     end
   end
