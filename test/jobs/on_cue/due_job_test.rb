@@ -50,4 +50,13 @@ class OnCue::DueJobTest < ActiveSupport::TestCase
 
     assert_equal({ "sent_to" => "Boiler" }, item.reload.result)
   end
+
+  test "does not fire an item that has already fired" do
+    schedule(1.hour.ago)
+    OnCue::DueJob.perform_now
+
+    OnCue::DueJob.perform_now
+
+    assert_equal [ @account ], @given
+  end
 end
