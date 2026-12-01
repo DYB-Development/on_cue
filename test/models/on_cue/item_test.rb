@@ -1,11 +1,20 @@
 require "test_helper"
 
 class OnCue::ItemTest < ActiveSupport::TestCase
+  setup do
+    @widget = Widget.create!(name: "Boiler")
+    @account = Account.create!(name: "Acme")
+  end
+
   test "an item links to its record" do
-    widget = Widget.create!(name: "Boiler")
+    item = OnCue::Item.create!(record: @widget, account: @account)
 
-    item = OnCue::Item.create!(record: widget)
+    assert_equal @widget, item.reload.record
+  end
 
-    assert_equal widget, item.reload.record
+  test "an item belongs to its account" do
+    item = OnCue::Item.create!(record: @widget, account: @account)
+
+    assert_equal @account, item.reload.account
   end
 end
