@@ -1,7 +1,12 @@
 require "test_helper"
 
 class OnCue::RescheduleTest < ActiveSupport::TestCase
+  teardown do
+    OnCue.reset_configuration!
+  end
+
   setup do
+    OnCue.configure { |config| config.register_handler(:reminder, "ReminderHandler") }
     @widget = Widget.create!(name: "Boiler")
     @account = Account.create!(name: "Acme")
   end

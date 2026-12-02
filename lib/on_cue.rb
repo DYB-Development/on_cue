@@ -5,6 +5,7 @@ require "on_cue/engine"
 
 module OnCue
   def self.schedule(record, at:, handler:, account:)
+    configuration.registered!(handler)
     Item.create!(record: record, account: account, handler: handler.to_s, due_at: due_at(at))
   end
 

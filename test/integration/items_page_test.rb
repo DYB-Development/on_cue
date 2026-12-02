@@ -2,7 +2,10 @@ require "test_helper"
 
 class ItemsPageTest < ActionDispatch::IntegrationTest
   setup do
-    OnCue.configure { |config| config.current_account_method = :current_account }
+    OnCue.configure do |config|
+      config.current_account_method = :current_account
+      config.register_handler(:reminder, "ReminderHandler")
+    end
     @account = Account.create!(name: "Acme")
     ApplicationController.signed_in_account = @account
   end
