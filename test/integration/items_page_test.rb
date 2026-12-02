@@ -34,4 +34,16 @@ class ItemsPageTest < ActionDispatch::IntegrationTest
     assert_equal [ "Mar 1, 2027 9:30 AM Widget #{sooner.record_id} reminder", "Mar 2, 2027 2:00 PM Widget #{later.record_id} reminder" ],
       css_select("[data-upcoming] [data-item-row]").map { |row| row.text.squish }
   end
+
+  test "lists fired items, most recent first, with when each fired and its result" do
+    earlier = schedule("Boiler", at: 2.days.ago)
+    earlier.update!(fired_at: Time.utc(2027, 3, 1, 9, 30), result: { "sent_to" => "Boiler" })
+    later = schedule("Furnace", at: 1.day.ago)
+    later.update!(fired_at: Time.utc(2027, 3, 2, 14, 0))
+
+    get "/on_cue"
+
+    assert_equal [ "Mar 2, 2027 2:00 PM Widget #{later.record_id} reminder", "Mar 1, 2027 9:30 AM Widget #{earlier.record_id} reminder {\"sent_to\":\"Boiler\"}" ],
+      css_select("[data-fired] [data-item-row]").map { |row| row.text.squish }
+  end
 end
