@@ -59,4 +59,11 @@ class OnCue::DueJobTest < ActiveSupport::TestCase
 
     assert_equal [ @account ], ReminderHandler.given
   end
+
+  test "reports an item whose handler raises an error to the app's error reporter" do
+    OnCue.configure { |config| config.register_handler(:failing, "FailingHandler") }
+    OnCue.schedule(@widget, at: 1.hour.ago, handler: :failing, account: @account)
+
+    assert_error_reported(FailingHandler::Broke) { OnCue::DueJob.perform_now }
+  end
 end
