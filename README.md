@@ -27,6 +27,8 @@ end
 
 A handler is a class named by a string. Each due item gets a new instance of it, and its `call` method is given the item. What it returns is stored on the item as its result.
 
+Scheduling an item for a handler that is not registered raises `OnCue::UnknownHandler`, naming the handler. When a handler raises an error, the error is reported through `Rails.error`, the item stays unfired and is tried again on the next run, and the other due items still fire. Each item is locked while it fires, so two runs of the job at once fire it only once.
+
 Run `OnCue::DueJob` on a recurring schedule in the host app, such as every minute in `config/recurring.yml` with Solid Queue:
 
 ```yaml
