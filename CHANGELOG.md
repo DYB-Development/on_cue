@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.4.0] - 2026-12-02
+
+### Added
+- An error a handler raises is reported through Rails.error, the item stays unfired and is tried again on the next run, and the other due items still fire.
+- Each item is locked and checked again before it fires, so two runs of the due job at once fire it only once.
+- Scheduling an item for a handler that is not registered raises OnCue::UnknownHandler, naming the handler.
+
 ## [0.3.0] - 2026-12-02
 
 ### Added
