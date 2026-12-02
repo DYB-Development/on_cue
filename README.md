@@ -35,6 +35,26 @@ on_cue_due:
   schedule: every minute
 ```
 
+## The items page
+
+Mount the engine to give each account a page listing its upcoming items in due order and its fired items, most recent first:
+
+```ruby
+mount OnCue::Engine => "/scheduled"
+```
+
+The page's controller inherits from the host's `ApplicationController` and is drawn with Keystone UI. It lists the items of the account `current_account_method` returns, and runs the host's sign-in check first:
+
+```ruby
+OnCue.configure do |config|
+  config.current_account_method = :current_account
+  config.authentication_method = :authenticate_user!
+  config.layout = "application"
+end
+```
+
+`authentication_method` defaults to `:authenticate_user!` and `layout` to `"application"`.
+
 ## Usage
 
 ```ruby

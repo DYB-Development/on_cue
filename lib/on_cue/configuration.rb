@@ -2,10 +2,12 @@ require "active_support/core_ext/string/inflections"
 
 module OnCue
   class Configuration
-    attr_accessor :time_zone, :current_account_method
+    attr_accessor :time_zone, :current_account_method, :authentication_method, :layout
 
     def initialize
       @handlers = {}
+      @authentication_method = :authenticate_user!
+      @layout = "application"
     end
 
     def register_handler(name, handler)

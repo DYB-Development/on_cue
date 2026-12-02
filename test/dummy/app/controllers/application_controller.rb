@@ -1,4 +1,11 @@
 class ApplicationController < ActionController::Base
-  # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
-  allow_browser versions: :modern
+  cattr_accessor :signed_in_account
+
+  def current_account
+    signed_in_account
+  end
+
+  def authenticate_user!
+    head :unauthorized unless current_account
+  end
 end

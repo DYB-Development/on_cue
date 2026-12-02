@@ -1,0 +1,24 @@
+<%= ui_page(max_width: :md) do %>
+  <h1>Scheduled</h1>
+  <section data-upcoming>
+    <h2>Upcoming</h2>
+    <% @upcoming.each do |item| %>
+      <div data-item-row>
+        <span><%= on_cue_time(item.due_at) %></span>
+        <span data-item-record><%= item.record_type %> <%= item.record_id %></span>
+        <span><%= item.handler %></span>
+      </div>
+    <% end %>
+  </section>
+  <section data-fired>
+    <h2>Fired</h2>
+    <% @fired.each do |item| %>
+      <div data-item-row>
+        <span><%= on_cue_time(item.fired_at) %></span>
+        <span data-item-record><%= item.record_type %> <%= item.record_id %></span>
+        <span><%= item.handler %></span>
+        <% if item.result %><span><%= item.result.to_json %></span><% end %>
+      </div>
+    <% end %>
+  </section>
+<% end %>

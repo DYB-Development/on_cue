@@ -25,4 +25,6 @@ Gem::Specification.new do |spec|
   spec.add_dependency "railties", ">= 7.0"
   spec.add_dependency "activerecord", ">= 7.0"
   spec.add_dependency "activejob", ">= 7.0"
+  spec.add_dependency "actionpack", ">= 7.0"
+  spec.add_dependency "keystone_ui", ">= 0.37.0"
 end
