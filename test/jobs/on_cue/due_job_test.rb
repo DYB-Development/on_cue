@@ -87,4 +87,14 @@ class OnCue::DueJobTest < ActiveSupport::TestCase
 
     assert_equal [ @account ], ReminderHandler.given
   end
+
+  test "does not fire an item another run fired after this run found it" do
+    OnCue.configure { |config| config.register_handler(:fires_the_others, "FiresTheOthersHandler") }
+    OnCue.schedule(@widget, at: 2.hours.ago, handler: :fires_the_others, account: @account)
+    schedule(1.hour.ago)
+
+    OnCue::DueJob.perform_now
+
+    assert_empty ReminderHandler.given
+  end
 end
