@@ -28,6 +28,15 @@ class OnCue::RescheduleTest < ActiveSupport::TestCase
     assert_equal item.updated_at, item.reload.updated_at
   end
 
+  test "leaves a fired item as it is" do
+    fired = OnCue.schedule(@widget, at: Time.utc(2027, 3, 1), handler: :reminder, account: @account)
+    fired.update!(fired_at: Time.utc(2027, 3, 1))
+
+    reschedule(Time.utc(2028, 3, 1))
+
+    assert_equal Time.utc(2027, 3, 1), fired.reload.due_at
+  end
+
   test "schedules a new item when the record has no unfired item for the handler" do
     reschedule(Time.utc(2027, 4, 1))
 
