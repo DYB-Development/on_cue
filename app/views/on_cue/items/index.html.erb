@@ -1,8 +1,12 @@
 <%= ui_page(max_width: :md) do %>
   <h1>Scheduled</h1>
-  <% @items.each do |item| %>
-    <div data-item-row>
-      <span data-item-record><%= item.record_type %> <%= item.record_id %></span>
-    </div>
-  <% end %>
+  <section data-upcoming>
+    <% @upcoming.each do |item| %>
+      <div data-item-row>
+        <span><%= item.due_at.in_time_zone(OnCue.configuration.time_zone || Time.zone).strftime("%b %-d, %Y %-l:%M %p") %></span>
+        <span data-item-record><%= item.record_type %> <%= item.record_id %></span>
+        <span><%= item.handler %></span>
+      </div>
+    <% end %>
+  </section>
 <% end %>

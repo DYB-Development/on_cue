@@ -24,4 +24,14 @@ class ItemsPageTest < ActionDispatch::IntegrationTest
 
     assert_equal [ "Widget #{Widget.find_by!(name: "Boiler").id}" ], css_select("[data-item-record]").map { |cell| cell.text.strip }
   end
+
+  test "lists upcoming items in due order with their time, record and handler" do
+    later = schedule("Boiler", at: Time.utc(2027, 3, 2, 14, 0))
+    sooner = schedule("Furnace", at: Time.utc(2027, 3, 1, 9, 30))
+
+    get "/on_cue"
+
+    assert_equal [ "Mar 1, 2027 9:30 AM Widget #{sooner.record_id} reminder", "Mar 2, 2027 2:00 PM Widget #{later.record_id} reminder" ],
+      css_select("[data-upcoming] [data-item-row]").map { |row| row.text.squish }
+  end
 end
