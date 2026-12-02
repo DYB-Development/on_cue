@@ -1,0 +1,8 @@
+<%= ui_page(max_width: :md) do %>
+  <h1>Scheduled</h1>
+  <% @items.each do |item| %>
+    <div data-item-row>
+      <span data-item-record><%= item.record_type %> <%= item.record_id %></span>
+    </div>
+  <% end %>
+<% end %>

@@ -1,5 +1,6 @@
 require "on_cue/version"
 require "on_cue/configuration"
+require "keystone_ui"
 require "on_cue/engine"
 
 module OnCue
