@@ -46,4 +46,12 @@ class ItemsPageTest < ActionDispatch::IntegrationTest
     assert_equal [ "Mar 2, 2027 2:00 PM Widget #{later.record_id} reminder", "Mar 1, 2027 9:30 AM Widget #{earlier.record_id} reminder {\"sent_to\":\"Boiler\"}" ],
       css_select("[data-fired] [data-item-row]").map { |row| row.text.squish }
   end
+
+  test "refuses anyone the host app's sign-in check refuses" do
+    ApplicationController.signed_in_account = nil
+
+    get "/on_cue"
+
+    assert_response :unauthorized
+  end
 end
