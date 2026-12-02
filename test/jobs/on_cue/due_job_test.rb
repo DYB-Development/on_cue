@@ -77,4 +77,14 @@ class OnCue::DueJobTest < ActiveSupport::TestCase
 
     assert_equal "fired", item.reload.result
   end
+
+  test "fires the other due items when one item's handler raises an error" do
+    OnCue.configure { |config| config.register_handler(:failing, "FailingHandler") }
+    OnCue.schedule(@widget, at: 2.hours.ago, handler: :failing, account: @account)
+    schedule(1.hour.ago)
+
+    OnCue::DueJob.perform_now
+
+    assert_equal [ @account ], ReminderHandler.given
+  end
 end
