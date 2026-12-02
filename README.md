@@ -43,6 +43,14 @@ OnCue.schedule(contract, at: contract.ends_on, handler: :renewal_reminder, accou
 
 `at:` takes a time, or a date meaning the start of that day in the business time zone. Each run of `OnCue::DueJob` calls the named handler once for every item whose time has passed and that has not fired, then records when it fired.
 
+When the date moves, reschedule the record and handler:
+
+```ruby
+OnCue.reschedule(contract, at: contract.ends_on, handler: :renewal_reminder, account: contract.account)
+```
+
+It moves the record's unfired item for that handler to the new time, or schedules one when there is none. Fired items are left as they are.
+
 ## License
 
 The gem is available as open source under the terms of the [MIT License](https://opensource.org/licenses/MIT).
