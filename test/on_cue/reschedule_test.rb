@@ -17,4 +17,10 @@ class OnCue::RescheduleTest < ActiveSupport::TestCase
 
     assert_equal Time.utc(2027, 4, 1), item.reload.due_at
   end
+
+  test "schedules a new item when the record has no unfired item for the handler" do
+    reschedule(Time.utc(2027, 4, 1))
+
+    assert_equal [ @widget, @account, "reminder", Time.utc(2027, 4, 1) ], OnCue::Item.sole.values_at(:record, :account, :handler, :due_at)
+  end
 end
