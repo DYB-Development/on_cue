@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.3.0] - 2026-12-02
+
+### Added
+- A mounted page lists the current account's upcoming items in due order and its fired items, most recent first, behind the host app's sign-in check, drawn with Keystone UI.
+
 ## [0.2.0] - 2026-12-02
 
 ### Added
