@@ -6,6 +6,7 @@ class OnCue::ScheduleTest < ActiveSupport::TestCase
   end
 
   setup do
+    OnCue.configure { |config| config.register_handler(:reminder, "ReminderHandler") }
     @widget = Widget.create!(name: "Boiler")
     @account = Account.create!(name: "Acme")
   end
@@ -24,5 +25,11 @@ class OnCue::ScheduleTest < ActiveSupport::TestCase
     item = OnCue.schedule(@widget, at: Date.new(2027, 3, 1), handler: :reminder, account: @account)
 
     assert_equal Time.utc(2027, 3, 1, 6), item.reload.due_at
+  end
+
+  test "refuses to schedule an item for a handler that is not registered, naming the handler" do
+    error = assert_raises(OnCue::UnknownHandler) { OnCue.schedule(@widget, at: 1.day.from_now, handler: :nobody_registered, account: @account) }
+
+    assert_equal "No handler is registered as nobody_registered", error.message
   end
 end
