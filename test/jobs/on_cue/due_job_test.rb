@@ -66,4 +66,15 @@ class OnCue::DueJobTest < ActiveSupport::TestCase
 
     assert_error_reported(FailingHandler::Broke) { OnCue::DueJob.perform_now }
   end
+
+  test "leaves an item unfired by an error to be fired on the next run" do
+    FailsOnceHandler.failed = false
+    OnCue.configure { |config| config.register_handler(:fails_once, "FailsOnceHandler") }
+    item = OnCue.schedule(@widget, at: 1.hour.ago, handler: :fails_once, account: @account)
+    OnCue::DueJob.perform_now
+
+    OnCue::DueJob.perform_now
+
+    assert_equal "fired", item.reload.result
+  end
 end
